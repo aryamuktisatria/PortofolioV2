@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  portofolio-app:
+    # 1. Lokasi Dockerfile (titik berarti di folder yang sama)
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # 2. Nama Image yang akan dibuat
+    image: portofolio:latest
+    
+    # 3. Nama Container yang akan muncul saat 'docker ps'
+    container_name: portofolio-container
+    
+    # 4. Pemetaan Port (Format: LAPTOP:CONTAINER)
+    # Ubah bagian kiri (3000) jika ingin ganti port di browser
+    ports:
+      - "3000:80"
+    
+    # 5. Kebijakan Restart
+    # 'always' artinya jika laptop mati atau docker error, dia akan nyala otomatis
+    restart: always
+
+    # 6. Resource Limit (Opsional, agar tidak memakan RAM berlebih)
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+#docker-compose up -d --build	: WAJIB Jika ada perubahan di kode program (JS/TSX/CSS).
+#docker-compose up -d			    : Jika hanya ingin menyalakan container tanpa mengubah kode.
+#docker-compose stop			    : Untuk mematikan website (hemat baterai/RAM).
+#docker-compose start			    : Untuk menyalakan kembali yang sudah di-stop.
+#docker ps					          : Untuk cek: "Web saya sudah jalan atau belum?".
+#docker logs -f portofolio-container	: Jika website tidak muncul, cek errornya di sini.
